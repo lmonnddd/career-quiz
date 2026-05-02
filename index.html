@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quiz | ค้นหางานที่ใช่สำหรับคุณ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            background-color: #fdfcfb;
+            background-image: radial-gradient(#e5e7eb 0.8px, transparent 0.8px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px 0;
+        }
+        .quiz-card {
+            backdrop-filter: blur(5px);
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .counter-wrapper { margin-top: 40px; text-align: center; opacity: 0.7; font-size: 10px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container" class="max-w-xl w-full quiz-card rounded-[2rem] shadow-xl p-8 md:p-12 fade-in mx-4">
+        <div id="start-screen" class="text-center">
+            <div class="inline-block p-3 bg-slate-100 rounded-full mb-4">✨</div>
+            <h1 class="text-2xl font-medium text-slate-800 mb-4">ค้นหาสไตล์งานที่ใช่สำหรับคุณ</h1>
+            <p class="text-slate-500 mb-8 text-sm">ตอบคำถาม 6 ข้อ เพื่อดูว่าตัวตนของคุณเหมาะกับงานประเภทไหน</p>
+            <button onclick="startQuiz()" class="w-full bg-slate-800 text-white px-8 py-4 rounded-2xl hover:bg-slate-700 transition-all font-light">เริ่มทำแบบทดสอบ</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="mb-8">
+                <span id="progress" class="text-[10px] font-medium text-slate-400 tracking-[0.2em] uppercase">Question 1/6</span>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+                    <div id="progress-bar" class="bg-slate-800 h-full transition-all duration-500" style="width: 16.6%"></div>
+                </div>
+            </div>
+            <h2 id="question-text" class="text-lg text-slate-800 mb-8 font-normal leading-relaxed">คำถามจะปรากฏที่นี่</h2>
+            <div id="options-container" class="space-y-3"></div>
+        </div>
+
+        <div id="result-screen" class="hidden text-center fade-in">
+            <span class="text-[10px] tracking-[0.3em] text-slate-400 uppercase">Your Result</span>
+            <h1 id="result-title" class="text-3xl font-medium text-slate-800 mt-2 mb-4">สายงาน...</h1>
+            <p id="result-desc" class="text-slate-500 mb-10 text-sm px-4"></p>
+            <button onclick="location.reload()" class="text-slate-400 hover:text-slate-800 transition text-xs underline">ลองทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <div class="counter-wrapper">
+        <p class="mb-2 uppercase">Visitor Count</p>
+        <div class="flex flex-col items-center">
+            <!-- ตัวนับที่คุณให้มา -->
+            <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=b10194b50212017c3cf32fa956980d6f5f2bf3ea'></script>
+            <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1544041/t/2"></script>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "1. ในช่วงเวลาว่าง คุณมักจะชอบทำอะไร?", a: [{ t: "วิเคราะห์ แก้ปัญหา", type: "analyst" }, { t: "วาดรูป ฟังเพลง", type: "creative" }, { t: "พูดคุย แลกเปลี่ยน", type: "social" }, { t: "จัดระเบียบ วางแผน", type: "organizer" }] },
+            { q: "2. ถ้าทำงานกลุ่ม คุณรับหน้าที่ไหน?", a: [{ t: "หาข้อมูล ตรวจสอบ", type: "analyst" }, { t: "ออกแบบ พรีเซนต์", type: "creative" }, { t: "ประสานงาน ดูแลเพื่อน", type: "social" }, { t: "คุมเวลา สรุปขั้นตอน", type: "organizer" }] },
+            { q: "3. บรรยากาศงานที่ฝัน?", a: [{ t: "เงียบสงบ มีสมาธิ", type: "analyst" }, { t: "ยืดหยุ่น ปล่อยไอเดีย", type: "creative" }, { t: "พบปะคนใหม่ๆ", type: "social" }, { t: "เป็นระบบ ชัดเจน", type: "organizer" }] },
+            { q: "4. การแก้ปัญหาเฉพาะหน้า?", a: [{ t: "คิดตามตรรกะ", type: "analyst" }, { t: "หาทางออกใหม่ๆ", type: "creative" }, { t: "ปรึกษาคนรอบข้าง", type: "social" }, { t: "ทำตามขั้นตอน", type: "organizer" }] },
+            { q: "5. สิ่งที่สำคัญที่สุดในงาน?", a: [{ t: "ความแม่นยำ", type: "analyst" }, { t: "ความแปลกใหม่", type: "creative" }, { t: "ความพอใจของผู้คน", type: "social" }, { t: "ประสิทธิภาพ", type: "organizer" }] },
+            { q: "6. วิชาที่ใช่ที่สุด?", a: [{ t: "วิทย์/คณิต", type: "analyst" }, { t: "ศิลปะ/ภาษา", type: "creative" }, { t: "สังคม/จิตวิทยา", type: "social" }, { t: "บริหาร/จัดการ", type: "organizer" }] }
+        ];
+
+        const results = {
+            analyst: { title: "The Analyst", desc: "คุณเหมาะกับงานสายวิทยาศาสตร์ หรือวิเคราะห์ข้อมูล" },
+            creative: { title: "The Creative", desc: "คุณเหมาะกับงานสายออกแบบ หรือครีเอทีฟ" },
+            social: { title: "The Socializer", desc: "คุณเหมาะกับสายงานบริการ หรือประชาสัมพันธ์" },
+            organizer: { title: "The Organizer", desc: "คุณเหมาะกับงานวางแผน หรือจัดการระบบ" },
+            versatile: { title: "The Multitasker", desc: "คุณมีความสามารถที่หลากหลายมาก!" }
+        };
+
+        let currentStep = 0; let scores = { analyst: 0, creative: 0, social: 0, organizer: 0 };
+
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); showQuestion(); }
+        function showQuestion() {
+            const q = questions[currentStep];
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('progress').innerText = `Question ${currentStep + 1}/6`;
+            document.getElementById('progress-bar').style.width = `${((currentStep + 1) / 6) * 100}%`;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.a.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 border border-slate-100 rounded-2xl hover:bg-slate-50 transition-all text-slate-600 text-sm";
+                btn.innerText = opt.t; btn.onclick = () => nextStep(opt.type);
+                container.appendChild(btn);
+            });
+        }
+        function nextStep(type) {
+            scores[type]++; currentStep++;
+            if (currentStep < questions.length) { showQuestion(); } 
+            else { showResult(); }
+        }
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            let maxScore = Math.max(...Object.values(scores));
+            let winners = Object.keys(scores).filter(k => scores[k] === maxScore);
+            let resultType = winners.length > 1 ? 'versatile' : winners[0];
+            document.getElementById('result-title').innerText = results[resultType].title;
+            document.getElementById('result-desc').innerText = results[resultType].desc;
+        }
+    </script>
+</body>
+</html>
